@@ -26,7 +26,7 @@ const ARTWORKS = [
     medium: "Acrylic",
     size: "40 × 40 in",
     price: "",
-    images: ["images/painting-01.jpg"],
+    images: ["images/painting-01.jpg?v=3"],
     room: "images/painting-01-room.jpg",
     description: "",
     buyLink: ""
@@ -39,7 +39,7 @@ const ARTWORKS = [
     medium: "Acrylic",
     size: "24 × 24 in",
     price: "",
-    images: ["images/painting-02.jpg"],
+    images: ["images/painting-02.jpg?v=3"],
     room: "images/painting-02-room.jpg",
     description: "",
     buyLink: ""
@@ -52,7 +52,7 @@ const ARTWORKS = [
     medium: "Acrylic",
     size: "30 × 30 in",
     price: "",
-    images: ["images/painting-03.jpg?v=2"],
+    images: ["images/painting-03.jpg?v=3"],
     room: "images/painting-03-room.jpg",
     description: "",
     buyLink: ""
@@ -143,7 +143,7 @@ const ARTWORKS = [
     medium: "Acrylic",
     size: "30 × 30 in",
     price: "",
-    images: ["images/painting-10.jpg"],
+    images: ["images/painting-10.jpg?v=3"],
     room: "images/painting-10-room.jpg?v=2",
     description: "",
     buyLink: ""
