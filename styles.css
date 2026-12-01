@@ -323,3 +323,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .detail-info .price-request { margin: 30px 0 22px; }
 .detail-info .price-request ~ .desc:empty { display: none; }
 .detail-info .status.sold { margin-bottom: 8px; }
+
+/* Selected Works bar: All / Available on the left, Gallery / Grid icons on the right */
+.shop-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding: 12px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.shop-filter { display: flex; gap: 26px; }
+.shop-filter button, .shop-empty button { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
+  padding: 4px 0 3px; border-bottom: 1px solid transparent; transition: color .2s; }
+.shop-filter button:hover { color: var(--ink); }
+.shop-filter button.active { color: var(--ink); border-bottom-color: var(--ink); }
+.shop-view { display: flex; gap: 6px; }
+.shop-view button { width: 32px; height: 32px; display: grid; place-items: center; color: var(--muted); transition: color .2s; }
+.shop-view button:hover, .shop-view button.active { color: var(--ink); }
+.shop-view svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.shop-view button.active svg { fill: currentColor; fill-opacity: .12; }
+.shop-bar + .grid { margin-top: 48px; }
+.shop-empty { text-align: center; margin-top: 48px; }
+.shop-empty button { color: var(--ink); border-bottom-color: var(--ink); margin-left: 6px; }
+@media (max-width: 560px) { .shop-filter { gap: 18px; } .shop-bar { margin-top: 22px; } }

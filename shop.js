@@ -38,12 +38,28 @@ function makeCard(art, i) {
   return card;
 }
 
-function renderGrid(filter = "original") {
+// Visitor's choices in the Selected Works bar (remembered on this device when possible)
+const shopState = { type: "original", avail: "all", view: (typeof LAYOUT !== "undefined" ? LAYOUT : "grid") };
+try { const saved = JSON.parse(localStorage.getItem("shopPrefs") || "{}");
+      if (saved.view === "grid" || saved.view === "staggered") shopState.view = saved.view;
+      if (saved.avail === "all" || saved.avail === "available") shopState.avail = saved.avail; } catch (e) {}
+function saveShopPrefs() { try { localStorage.setItem("shopPrefs", JSON.stringify({ view: shopState.view, avail: shopState.avail })); } catch (e) {} }
+
+function renderGrid(filter) {
+  if (filter) shopState.type = filter;
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
-  const items = ARTWORKS.map((art, i) => [art, i]).filter(([art]) => art.type === filter);
+  const items = ARTWORKS.map((art, i) => [art, i])
+    .filter(([art]) => art.type === shopState.type)
+    .filter(([art]) => shopState.avail === "all" || art.status !== "sold");
   shownOrder = items.map(([, i]) => i);   // remembered so the arrow keys browse in the same order as the grid
-  if (typeof LAYOUT !== "undefined" && LAYOUT === "staggered") renderStaggered(grid, items);
+  const empty = document.getElementById("shopEmpty");
+  if (empty) empty.hidden = items.length > 0;
+  document.querySelectorAll("[data-avail]").forEach(b => b.classList.toggle("active", b.dataset.avail === shopState.avail));
+  document.querySelectorAll("[data-view]").forEach(b => { const on = b.dataset.view === shopState.view;
+    b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); });
+  document.querySelectorAll(".shop-filter [data-avail]").forEach(b => b.setAttribute("aria-pressed", b.dataset.avail === shopState.avail));
+  if (shopState.view === "staggered") renderStaggered(grid, items);
   else {
     grid.className = "grid";
     items.forEach(([art, i], n) => {
@@ -259,6 +275,12 @@ document.addEventListener("DOMContentLoaded", () => {
   renderGrid();
   // Hide the Prints tab until there are prints in the shop list
   if (!ARTWORKS.some(a => a.type === "print")) document.querySelector(".filters").style.display = "none";
+  document.querySelectorAll("[data-avail]").forEach(b => b.addEventListener("click", () => {
+    shopState.avail = b.dataset.avail; saveShopPrefs(); renderGrid();
+  }));
+  document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+    shopState.view = b.dataset.view; saveShopPrefs(); renderGrid();
+  }));
   document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("active", x === b));
     renderGrid(b.dataset.filter);

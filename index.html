@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=EB+Garamond:wght@400;500&family=Cormorant+Unicase:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261119155146">
+  <link rel="stylesheet" href="styles.css?v=20261201173803">
 </head>
 <body>
 
@@ -40,7 +40,22 @@
         <button class="active" data-filter="original">Originals</button>
         <button data-filter="print">Prints</button>
       </div>
+      <div class="shop-bar">
+        <div class="shop-filter" role="group" aria-label="Show">
+          <button type="button" data-avail="all" class="active">All</button>
+          <button type="button" data-avail="available">Available only</button>
+        </div>
+        <div class="shop-view" role="group" aria-label="Layout">
+          <button type="button" data-view="staggered" class="active" aria-label="Gallery view" title="Gallery view">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="6" height="8"/><rect x="10.5" y="1.5" width="6" height="5"/><rect x="1.5" y="12" width="6" height="4.5"/><rect x="10.5" y="9" width="6" height="7.5"/></svg>
+          </button>
+          <button type="button" data-view="grid" aria-label="Grid view" title="Grid view">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="6" height="6"/><rect x="10.5" y="1.5" width="6" height="6"/><rect x="1.5" y="10.5" width="6" height="6"/><rect x="10.5" y="10.5" width="6" height="6"/></svg>
+          </button>
+        </div>
+      </div>
       <div class="grid" id="grid"></div>
+      <p class="shop-empty small-note" id="shopEmpty" hidden>No paintings are available right now. <button type="button" data-avail="all">See all works</button></p>
     </section>
   </main>
 
@@ -78,8 +93,8 @@
     <div class="detail-inner"></div>
   </div>
 
-  <script src="reveal.js?v=20261119155146"></script>
-  <script src="artworks.js?v=20261119155146"></script>
-  <script src="shop.js?v=20261119155146"></script>
+  <script src="reveal.js?v=20261201173803"></script>
+  <script src="artworks.js?v=20261201173803"></script>
+  <script src="shop.js?v=20261201173803"></script>
 </body>
 </html>
