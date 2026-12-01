@@ -341,3 +341,5 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .shop-empty { text-align: center; margin-top: 48px; }
 .shop-empty button { color: var(--ink); border-bottom-color: var(--ink); margin-left: 6px; }
 @media (max-width: 560px) { .shop-filter { gap: 18px; } .shop-bar { margin-top: 22px; } }
+.foot-lead { align-self: end; }
+@media (max-width: 1040px) { .foot-lead { align-self: start; } }
