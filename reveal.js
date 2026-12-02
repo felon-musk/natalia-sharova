@@ -23,3 +23,12 @@ function observeReveals(root = document) {
 }
 
 document.addEventListener("DOMContentLoaded", () => observeReveals());
+
+// Tidy the address bar: if someone arrives on an old link like /about.html or /index.html,
+// show the clean address (/about, /) instead. The page itself doesn't reload.
+(function () {
+  const p = location.pathname;
+  if (!/\.html$/.test(p) || !history.replaceState) return;
+  const clean = p.replace(/index\.html$/, "").replace(/\.html$/, "");
+  history.replaceState(null, "", clean + location.search + location.hash);
+})();
