@@ -38,12 +38,12 @@ function makeCard(art, i) {
   return card;
 }
 
-// Visitor's choices in the Selected Works bar (remembered on this device when possible)
+// Visitor's choices in the Selected Works bar. Remembered only during the current visit, so every new visit opens in the gallery view.
 const shopState = { type: "original", avail: "all", view: (typeof LAYOUT !== "undefined" ? LAYOUT : "grid") };
-try { const saved = JSON.parse(localStorage.getItem("shopPrefs") || "{}");
+try { const saved = JSON.parse(sessionStorage.getItem("shopPrefs") || "{}");
       if (saved.view === "grid" || saved.view === "staggered") shopState.view = saved.view;
       if (saved.avail === "all" || saved.avail === "available") shopState.avail = saved.avail; } catch (e) {}
-function saveShopPrefs() { try { localStorage.setItem("shopPrefs", JSON.stringify({ view: shopState.view, avail: shopState.avail })); } catch (e) {} }
+function saveShopPrefs() { try { sessionStorage.setItem("shopPrefs", JSON.stringify({ view: shopState.view, avail: shopState.avail })); } catch (e) {} }
 
 function renderGrid(filter) {
   if (filter) shopState.type = filter;
